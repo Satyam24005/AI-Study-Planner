@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | EduFlow AI</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="app-body">
+
+<div class="app-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">E</span>
+            EduFlow <span>AI</span>
+        </a>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <a href="dashboard.html" class="side-link active">▦ Dashboard</a>
+        <a href="#subjects" class="side-link">▤ My Subjects</a>
+        <a href="#study-plan" class="side-link">◷ Study Schedule</a>
+        <a href="index.html" class="side-link">⌂ Home</a>
+
+        <div class="sidebar-bottom">
+            <div class="profile-box">
+                <div class="avatar">S</div>
+                <div>
+                    <strong>Student</strong>
+                    <small>Study smarter ✨</small>
+                </div>
+            </div>
+            <a href="login.html" class="side-link">↪ Logout</a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <button class="menu-toggle" id="dashboardMenu"
+                    aria-label="Toggle sidebar">☰</button>
+
+            <div>
+                <span class="topbar-small">YOUR WORKSPACE</span>
+                <h2>Study Dashboard</h2>
+            </div>
+
+            <a href="index.html" class="topbar-home">Home ↗</a>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <span class="welcome-tag">✦ YOUR PERSONAL STUDY ASSISTANT</span>
+                <h1>Let's make today <span>productive!</span></h1>
+                <p>Organize your subjects, track exam priorities and plan your success.</p>
+            </div>
+            <div class="welcome-icon">📚</div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon purple">📚</div>
+                <p>Total Subjects</p>
+                <h2 id="totalSubjects">0</h2>
+                <small>Subjects added</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">🎯</div>
+                <p>High Difficulty</p>
+                <h2 id="hardSubjects">0</h2>
+                <small>Difficulty level 4 or 5</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">🗓️</div>
+                <p>Upcoming Exams</p>
+                <h2 id="upcomingExams">0</h2>
+                <small>Future exam dates</small>
+            </div>
+        </section>
+
+        <section class="planner-grid">
+
+            <div class="panel subject-panel" id="subjects">
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-eyebrow">BUILD YOUR PLAN</span>
+                        <h2>Add Your Subjects</h2>
+                        <p>Enter your exam details to get started.</p>
+                    </div>
+                    <span class="panel-icon">✏️</span>
+                </div>
+
+                <form id="subjectForm">
+
+                    <div class="form-group">
+                        <label for="subjectName">Subject Name</label>
+                        <input type="text" id="subjectName"
+                               placeholder="e.g. Machine Learning" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="examDate">Exam Date</label>
+                        <input type="date" id="examDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="difficulty">Difficulty Level</label>
+                        <select id="difficulty" required>
+                            <option value="1">1 - Very Easy</option>
+                            <option value="2">2 - Easy</option>
+                            <option value="3" selected>3 - Medium</option>
+                            <option value="4">4 - Difficult</option>
+                            <option value="5">5 - Very Difficult</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="primary-btn full-btn">
+                        + Add Subject
+                    </button>
+                </form>
+            </div>
+
+            <div class="panel subject-list-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-eyebrow">YOUR LEARNING</span>
+                        <h2>My Subjects</h2>
+                        <p>Your added subjects appear here.</p>
+                    </div>
+                    <span class="panel-icon">📖</span>
+                </div>
+
+                <div id="subjectList" class="subject-list">
+                    <div class="empty-state">
+                        <div>📚</div>
+                        <h3>No subjects added yet</h3>
+                        <p>Add your first subject to begin planning.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel study-panel" id="study-plan">
+            <div class="panel-heading">
+                <div>
+                    <span class="section-eyebrow">SMART PLANNING</span>
+                    <h2>Your AI Study Plan</h2>
+                    <p>Subjects are arranged according to exam date and difficulty.</p>
+                </div>
+                <span class="panel-icon">🤖</span>
+            </div>
+
+            <button id="generatePlan" class="primary-btn">
+                ✨ Generate My Study Plan
+            </button>
+
+            <p id="planMessage" class="message" role="status"></p>
+
+            <div id="studyPlanResults" class="plan-results">
+                <div class="empty-state">
+                    <div>🧠</div>
+                    <h3>Your study plan will appear here</h3>
+                    <p>Add subjects and generate your personalized priority list.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            Made with ♥ for smarter learning | EduFlow AI
+        </footer>
+
+    </main>
+</div>
+
+<script src="/script.js"></script>
+</body>
+</html>
